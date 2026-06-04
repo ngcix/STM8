@@ -1,3 +1,4 @@
+// Copyright 2022. Written in Vietnam.
 /*---Specifications:
 A/D Channels Available: 9
 Clock Frequency Max: 16 MHz
@@ -25,14 +26,15 @@ RoHS: Yes
 #ifndef MAIN_H
 #define MAIN_H
 
-#include <stdio.h>
-#include <math.h>
-#include <iostm8s105k4.h>
 #include <intrinsics.h>
+#include <iostm8s105k4.h>
+#include <math.h>
 #include <modbus.h>
 #include <stdbool.h>
+#include <stdio.h>
 
-//Define========================================================================
+
+// Define========================================================================
 #define led_1  PD_ODR_ODR7
 #define seg_a  PD_ODR_ODR4
 #define seg_f  PD_ODR_ODR3
@@ -54,7 +56,7 @@ RoHS: Yes
 #define bt2 PB_IDR_IDR1
 #define bt3 PB_IDR_IDR2
 #define bt4 PB_IDR_IDR3
-//EEP ROM 0x00 4000 -> 0x00 43FF ~ 1 Kbyte
+// EEP ROM 0x00 4000 -> 0x00 43FF ~ 1 Kbyte
 #define NO_NTC      0x01
 #define key_C       0x39
 #define key_L       0x38
@@ -68,15 +70,15 @@ RoHS: Yes
 #define key_r       0x50
 
 #define Fmax        5
-//Funtions define===============================================================
-int power(int a,int b);
+// Funtions define===============================================================
+int power(int a, int b);
 void stm8_init(void);
 void gpio_init(void);
 void interrupt_config(void);
 void uart2_init(void);
 void uart2_send_char(char data);
-void uart2_send_msg(char *data,char size);
-void uart2_send_str(char *data);
+void uart2_send_msg(char* data, char size);
+void uart2_send_str(char* data);
 void adc_init(void);
 void adc_read(void);
 void seg7(unsigned char hex);
@@ -89,12 +91,12 @@ void button_handler(void);
 void power_button(void);
 void eeprom_rw_enable(void);
 void eeprom_rw_disable(void);
-void write_eeprom(unsigned char data,unsigned int eep_address);
+void write_eeprom(unsigned char data, unsigned int eep_address);
 unsigned char read_eeprom(unsigned int eep_address);
 void reload_data_eeprom(void);
 float load_float_eeprom(char start_addr);
 void write_data_eeprom(void);
-void write_float_eeprom(float value,char startAddr);
+void write_float_eeprom(float value, char startAddr);
 void timer1_init(void);
 void timer2_init(void);
 int timer2_get_couter(void);
